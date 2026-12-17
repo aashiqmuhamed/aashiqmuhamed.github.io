@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Excited to be selected as an [Anthropic Fellow](https://x.com/AnthropicAI/status/1863648517551513605) for AI safety research starting January 2025!
+Excited to be selected as an [Anthropic Fellow](https://x.com/AnthropicAI/status/1863648517551513605) for AI safety research starting January 2026!
