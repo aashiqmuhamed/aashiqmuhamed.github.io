@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I gave a talk at BNY on monitoring collusion among AI agents.
+I gave a talk at the [BNY AI Lab](https://ml.cmu.edu/research/bny-ai-lab) on monitoring collusion among AI agents.
