@@ -1,17 +1,23 @@
 {%- if paginator.total_pages > 1 -%}
-<nav aria-label="Blog page naviation">
-  <ul class="pagination pagination-lg justify-content-center">
-    <li class="page-item {% unless paginator.previous_page %}disabled{% endunless %}">
-      <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}" tabindex="-1" aria-disabled="{{ paginator.previous_page }}">Newer</a>
+<nav aria-label="Blog pages">
+  <ul class="pagination flex-wrap justify-content-center">
+    {% if paginator.previous_page %}
+    <li class="page-item">
+      <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}">Newer</a>
     </li>
+    {% endif %}
     {%- if paginator.page_trail -%}
       {% for trail in paginator.page_trail -%}
-        <li class="page-item {% if page.url == trail.path %}active{% endif %}"><a class="page-link" href="{{ trail.path | relative_url }}" title="{{trail.title}}">{{ trail.num }}</a></li>
+        <li class="page-item {% if page.url == trail.path %}active{% endif %}">
+          <a class="page-link" href="{{ trail.path | strip_index | relative_url }}" {% if page.url == trail.path %}aria-current="page"{% endif %}>{{ trail.num }}</a>
+        </li>
       {% endfor -%}
     {%- endif -%}
-    <li class="page-item {% unless paginator.next_page %}disabled{% endunless %}">
+    {% if paginator.next_page %}
+    <li class="page-item">
       <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">Older</a>
     </li>
+    {% endif %}
   </ul>
 </nav>
 {%- endif -%}

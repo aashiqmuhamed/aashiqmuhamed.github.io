@@ -1,0 +1,3 @@
+{%- assign full_name = site.first_name | append: ' ' | append: site.last_name | escape -%}
+{%- capture highlighted_name -%}<strong class="font-weight-bold">{{ full_name }}</strong>{%- endcapture -%}
+{{- include.author | escape | replace: full_name, highlighted_name -}}
