@@ -593,7 +593,7 @@ footer.sticky-bottom {
 
   li {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr) auto;
+    grid-template-columns: 7rem minmax(0, 1fr);
     row-gap: 0.4rem;
     padding: 1.5rem 0;
     border-bottom: 1px solid var(--global-divider-color);
@@ -626,9 +626,8 @@ footer.sticky-bottom {
   }
 
   .post-thumbnail {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    margin-left: 1.25rem;
+    vertical-align: -0.22em;
+    margin-right: 0.15em;
     object-fit: contain;
   }
 
@@ -644,7 +643,6 @@ footer.sticky-bottom {
   }
 
   .post-summary {
-    grid-column-end: -1;
     text-wrap: balance;
     font-size: 1rem;
     font-style: italic;
@@ -653,23 +651,11 @@ footer.sticky-bottom {
 
   @media (max-width: 575.98px) {
     li {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    h2 {
+    h2, p {
       grid-column: 1;
-    }
-
-    .post-thumbnail {
-      grid-column: 2;
-      width: 44px;
-      height: 44px;
-      margin-left: 0.75rem;
-      align-self: center;
-    }
-
-    p {
-      grid-column: 1 / -1;
     }
   }
 }

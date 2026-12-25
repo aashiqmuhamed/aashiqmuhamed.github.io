@@ -20,13 +20,13 @@ pagination:
       <h2>
         <a class="post-title stretched-link" href="{{ post.redirect | default: post.url | relative_url | escape }}"
            {% if post.redirect contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          {%- if post.thumbnail -%}
+            <img class="post-thumbnail" src="{{ post.thumbnail | relative_url | escape }}" width="26" height="26" alt="">&nbsp;
+          {%- endif -%}
           {{ post.title | escape }}
           {% if post.redirect contains '://' %}<span class="sr-only">(opens in a new tab)</span>{% endif %}
         </a>
       </h2>
-      {% if post.thumbnail %}
-        <img class="post-thumbnail" src="{{ post.thumbnail | relative_url | escape }}" width="52" height="52" alt="">
-      {% endif %}
       {% if post.author %}
         <p class="post-meta">{% include blog_authors.html author=post.author %}</p>
       {% endif %}
