@@ -800,6 +800,30 @@ footer.sticky-bottom {
         margin-bottom: 0.5rem;
         padding-right: 1rem;
 
+        .recognition {
+          display: block;
+          width: 10rem;
+          margin-top: 0.25rem;
+          padding: 0.375rem 0.25rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 4px;
+          color: var(--global-text-color-light);
+          font: 0.825rem/1.35 $sans-font;
+          text-align: center;
+          text-wrap: balance;
+
+          strong {
+            display: block;
+            margin-bottom: 0.15rem;
+            font-weight: 700;
+          }
+
+          &:hover, &:focus-visible {
+            border-color: var(--global-hover-color);
+            color: var(--global-hover-color);
+          }
+        }
+
         abbr {
           display: inline-block;
           background-color: var(--global-theme-color);

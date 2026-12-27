@@ -34,6 +34,15 @@
           {%- if entry.award -%}
             <abbr class="badge award">🏆 {{entry.award}}</abbr>
           {%- endif -%}
+          {%- if entry.recognition and entry.recognition_url -%}
+            <a class="recognition" href="{{ entry.recognition_url | escape }}" target="_blank" rel="noopener noreferrer">
+              <strong>
+                {% if entry.recognition_icon %}<i class="{{ entry.recognition_icon | escape }}" aria-hidden="true"></i>{% endif %}
+                {{ entry.recognition_source | escape }}
+              </strong>
+              {{ entry.recognition | escape }}
+            </a>
+          {%- endif -%}
           {%- if entry.media -%}
             <div style="margin-top: 0.5rem;">
               <abbr class="badge media-coverage">✨ Featured in Media</abbr>
