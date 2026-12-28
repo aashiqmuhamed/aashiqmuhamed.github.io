@@ -30,7 +30,15 @@ pagination:
       {% if post.author %}
         <p class="post-meta">{% include blog_authors.html author=post.author %}</p>
       {% endif %}
-      {% if post.description %}<p class="post-summary">{{ post.description | escape }}</p>{% endif %}
+      {% if post.description %}
+        {% assign summary = post.description | escape %}
+        {% if post.summary_break_after %}
+          {% assign marker = post.summary_break_after | escape %}
+          {% assign lead = summary | split: marker | first | append: marker %}
+          {% capture summary %}<span style="display: block">{{ lead }}</span>{{ summary | remove_first: lead }}{% endcapture %}
+        {% endif %}
+        <p class="post-summary">{{ summary }}</p>
+      {% endif %}
     </li>
   {% endfor %}
 </ul>
