@@ -5,7 +5,7 @@ date: 2026-12-28 12:00:00 -0500
 author: Aashiq Muhamed, Virginia Smith, and Zico Kolter
 thumbnail: /assets/img/neural-network-decompilation.svg
 redirect: https://forgelab-research.github.io/blog/neural-network-decompilation/
-description: We ask AI agents to reverse-engineer one model behavior at a time into a program we can test, reuse and edit.
+description: "Can we automate the discovery of the algorithms that neural networks learn? We show how AI agents can recover programs that explain model behavior and use them to test mechanistic hypotheses and debug models."
 sitemap: false
 ---
 
